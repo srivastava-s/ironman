@@ -76,21 +76,37 @@ export default function IronManModel() {
         }
     });
 
-    // PROCEDURAL MATERIALS with GLOW (Restored)
+    // PROCEDURAL MATERIALS with GLOW (Distinct for each variant)
+    // MK-42: Classic bright red and gold with blue glow
+    // MK-50: Darker crimson and bronze with purple glow
+    const isMK50 = character === 'ironman_mk50';
+
     const armorRed = new THREE.MeshStandardMaterial({
-        color: character === 'ironman_mk50' ? '#8b0000' : '#700000',
-        roughness: 0.18, metalness: 1, envMapIntensity: 1.5,
+        color: isMK50 ? '#8b0000' : '#c41e3a', // MK-50: Dark red, MK-42: Bright red
+        roughness: 0.18,
+        metalness: 1,
+        envMapIntensity: 1.5,
     })
+
     const armorGold = new THREE.MeshStandardMaterial({
-        color: character === 'ironman_mk50' ? '#ffd700' : '#c5a000',
-        roughness: 0.18, metalness: 1, envMapIntensity: 1.5,
+        color: isMK50 ? '#b8860b' : '#ffd700', // MK-50: Dark gold/bronze, MK-42: Bright gold
+        roughness: 0.18,
+        metalness: 1,
+        envMapIntensity: 1.5,
     })
+
     const glowMaterial = new THREE.MeshStandardMaterial({
         color: '#ffffff',
-        emissive: new Color("#78c8ff"),
-        emissiveIntensity: 1.8,
+        emissive: new Color(isMK50 ? "#9d4edd" : "#78c8ff"), // MK-50: Purple glow, MK-42: Blue glow
+        emissiveIntensity: isMK50 ? 2.2 : 1.8, // MK-50 glows brighter
         toneMapped: false
     })
+
+    // Different proportions for variants
+    const scale = isMK50 ? 2.0 : 1.8; // MK-50 is larger - reasonable scale
+    const headSize = isMK50 ? [0.28, 0.38, 0.32] : [0.25, 0.35, 0.3];
+    const torsoSize = isMK50 ? [0.55, 0.65, 0.32] : [0.5, 0.6, 0.3];
+
 
     return (
         <group
@@ -106,8 +122,8 @@ export default function IronManModel() {
 
             {/* PROCEDURAL FALLBACK MESHES */}
             {/* Head */}
-            <mesh material={armorGold} position={[0, 1.7, 0]} castShadow receiveShadow>
-                <boxGeometry args={[0.25, 0.35, 0.3]} />
+            <mesh material={armorGold} position={[0, 1.7, 0]} castShadow receiveShadow scale={scale}>
+                <boxGeometry args={headSize} />
                 {/* Eyes */}
                 <mesh material={glowMaterial} position={[0.06, 0.05, 0.155]} rotation={[0, 0, 0]}>
                     <planeGeometry args={[0.05, 0.02]} />
@@ -118,25 +134,32 @@ export default function IronManModel() {
             </mesh>
 
             {/* Torso */}
-            <mesh material={armorRed} position={[0, 1.2, 0]} castShadow receiveShadow>
-                <boxGeometry args={[0.5, 0.6, 0.3]} />
+            <mesh material={armorRed} position={[0, 1.2, 0]} castShadow receiveShadow scale={scale}>
+                <boxGeometry args={torsoSize} />
             </mesh>
 
             {/* Chest Reactor */}
-            <mesh material={glowMaterial} position={[0, 1.35, 0.16]} rotation={[0, 0, 0]}>
-                <circleGeometry args={[0.08, 32]} />
+            <mesh material={glowMaterial} position={[0, 1.35, 0.16]} rotation={[0, 0, 0]} scale={scale}>
+                <circleGeometry args={[isMK50 ? 0.1 : 0.08, 32]} />
             </mesh>
 
             {/* Arms */}
-            <mesh material={armorGold} position={[-0.35, 1.2, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.6]} /></mesh>
-            <mesh material={armorGold} position={[0.35, 1.2, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.6]} /></mesh>
+            <mesh material={armorGold} position={[-0.35, 1.2, 0]} castShadow scale={scale}>
+                <cylinderGeometry args={[0.1, 0.1, 0.6]} />
+            </mesh>
+            <mesh material={armorGold} position={[0.35, 1.2, 0]} castShadow scale={scale}>
+                <cylinderGeometry args={[0.1, 0.1, 0.6]} />
+            </mesh>
             {/* Legs */}
-            <mesh material={armorRed} position={[-0.15, 0.5, 0]} castShadow><boxGeometry args={[0.18, 0.8, 0.25]} /></mesh>
-            <mesh material={armorRed} position={[0.15, 0.5, 0]} castShadow><boxGeometry args={[0.18, 0.8, 0.25]} /></mesh>
+            <mesh material={armorRed} position={[-0.15, 0.5, 0]} castShadow scale={scale}>
+                <boxGeometry args={[0.18, 0.8, 0.25]} />
+            </mesh>
+            <mesh material={armorRed} position={[0.15, 0.5, 0]} castShadow scale={scale}>
+                <boxGeometry args={[0.18, 0.8, 0.25]} />
+            </mesh>
         </group>
     )
 }
 
 // optional — prevents reload download
-// useGLTF.preload("/models/ironman.glb");
 

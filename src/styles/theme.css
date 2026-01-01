@@ -35,3 +35,22 @@
     border-color: gold;
     box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
 }
+
+/* Hologram Label */
+.holo-label {
+    padding: 12px 20px;
+    border-radius: 16px;
+    color: #00c8ff;
+    border: 2px solid rgba(0, 200, 255, .6);
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(8px);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.3),
+        inset 0 0 10px rgba(0, 200, 255, 0.1);
+}
