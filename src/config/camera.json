@@ -1,0 +1,15 @@
+{
+    "desktopPosition": [
+        0,
+        1.6,
+        6
+    ],
+    "mobilePosition": [
+        0,
+        1.4,
+        7.2
+    ],
+    "fov": 35,
+    "parallaxStrength": 0.15,
+    "scrollZoomStrength": 0.6
+}

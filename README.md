@@ -1,40 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Iron Man Interactive Display 3D
+
+A cinematic, interactive 3D experience featuring a realistic Iron Man model, built with Next.js, React Three Fiber, and GSAP. This project demonstrates a production-ready, modular architecture suitable for high-end web showcases.
+
+## Features
+
+*   **Cinematic Visuals**: Physically based rendering (PBR), studio HDRI lighting, soft contact shadows, and post-processing effects (Bloom, Vignette, Motion Blur).
+*   **Interactive Controls**:
+    *   **Auto-Spin**: Idle rotation with hover-boost acceleration.
+    *   **Touch Controls**: Long-press to pause, release to resume (Mobile optimized).
+    *   **Scroll Zoom**: Camera seamlessly zooms based on page scroll.
+    *   **Parallax**: Atmospheric and camera drift effects.
+*   **Character Switcher**: Real-time switching between Iron Man armor variants (MK-42, MK-50).
+*   **Audio Reactivity**: "Arc Reactor" glow pulsates in sync with microphone audio.
+*   **Performance Optimized**:
+    *   **GPU Tier Detection**: Automatically adjusts resolution (DPR), shadows, and effects intensity.
+    *   **Modular Architecture**: Organized into `scene`, `interaction`, `ui`, and `system` layers.
+    *   **Static Export**: Configured for `next export` to Vercel/Netlify.
+
+## Tech Stack
+
+*   **Framework**: Next.js 16+
+*   **3D Engine**: Three.js, React Three Fiber (R3F), Drei
+*   **Animation**: GSAP (GreenSock)
+*   **State Management**: Jotai
+*   **Post-Processing**: @react-three/postprocessing
+*   **Audio**: Tone.js
+
+## Project Structure
+
+```
+src/
+ ├─ components/
+ │   ├─ scene/          # 3D Objects & Composition (CanvasScene, IronManModel)
+ │   ├─ interaction/    # Logic components (ScrollZoom, IntroAnimation)
+ │   ├─ ui/             # HTML Overlays (CharacterSwitcher, HologramTag)
+ │   └─ system/         # Core logic (PerformanceManager, Preloader)
+ ├─ config/             # JSON configuration files (lighting, camera, performance)
+ ├─ state/              # Jotai atoms (characterStore)
+ ├─ pages/              # Next.js pages
+ └─ styles/             # Global & Theme CSS
+```
 
 ## Getting Started
 
-First, run the development server:
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3.  **Build for Production**:
+    ```bash
+    npm run build
+    # Output to /out directory (Static Export)
+    ```
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Customization
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+*   **Models**: Place `.glb` files in `public/models/`. Update `IronManModel.jsx` to reference them.
+*   **Configuration**: Tweak sensitivity and presets in `src/config/`.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## License
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+MIT

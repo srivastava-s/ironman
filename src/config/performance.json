@@ -1,0 +1,21 @@
+{
+    "tiers": {
+        "high": {
+            "dpr": [
+                1.5,
+                2
+            ],
+            "shadows": true,
+            "postProcessing": true
+        },
+        "low": {
+            "dpr": [
+                1,
+                1
+            ],
+            "shadows": false,
+            "postProcessing": false
+        }
+    },
+    "gpuTierThreshold": 2
+}
